@@ -39,3 +39,46 @@ The response module is intentionally a simulator. It records actions such as "wo
 - `src/database.py`: SQLite persistence
 - `src/response.py`: safe response simulation
 - `src/demo.py`: demo traffic generator
+## System Architecture
+
+The proposed system uses machine learning techniques to detect known cyberattacks and identify abnormal network traffic.
+
+### Workflow
+
+1. Network traffic data is collected from CICIDS2017 and NSL-KDD datasets.
+2. Data preprocessing removes invalid values and prepares numerical features.
+3. Random Forest classifies known network attacks.
+4. Isolation Forest detects unusual traffic patterns.
+5. A combined risk score determines the threat severity.
+6. Detected events are stored in an SQLite database.
+7. The response simulator records recommended security actions.
+8. Analyst feedback supports future model retraining.
+
+## Machine Learning Algorithms
+
+| Algorithm | Purpose |
+|---|---|
+| Random Forest | Supervised attack classification |
+| Isolation Forest | Unsupervised anomaly detection |
+
+## Technologies Used
+
+- Python
+- Scikit-learn
+- Pandas
+- NumPy
+- Streamlit
+- SQLite
+- Joblib
+
+## Future Enhancements
+
+- Real-time network traffic monitoring.
+- Improved model evaluation and performance metrics.
+- Advanced threat visualization.
+- Integration with authorized security monitoring tools.
+- Enhanced automated incident response.
+
+## Security Disclaimer
+
+This project is an academic prototype. The response module simulates security actions and does not directly modify firewall, network, or operating-system settings.
